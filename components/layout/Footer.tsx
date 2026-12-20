@@ -49,7 +49,7 @@ export default function Footer({ className = 'bg-base' }: { className?: string }
 
           {/* Explore Links */}
           <div className="text-center">
-            <h3 className="font-[family-name:var(--font-display)] text-xl text-[var(--text-primary)] mb-4">
+            <h3 className="text-heading-xs text-[var(--text-primary)] mb-4">
               Explore
             </h3>
             <ul className="flex flex-col gap-3 text-[var(--text-secondary)] font-light items-center">
@@ -63,7 +63,7 @@ export default function Footer({ className = 'bg-base' }: { className?: string }
 
           {/* Contact Info */}
           <div className="text-center">
-            <h3 className="font-[family-name:var(--font-display)] text-xl text-[var(--text-primary)] mb-4">
+            <h3 className="text-heading-xs text-[var(--text-primary)] mb-4">
               Contact Us
             </h3>
             <ul className="flex flex-col gap-3 text-[var(--text-secondary)] font-light items-center">
@@ -99,8 +99,8 @@ export default function Footer({ className = 'bg-base' }: { className?: string }
         {/* Bottom Bar */}
         <div className="pt-6 border-t border-[var(--border)]">
 
-          {/* Desktop — 3-col: Policy (left) | T&C (centre) | Copyright (right) */}
-          <div className="hidden md:grid md:grid-cols-3 items-center text-sm text-[var(--text-secondary)] font-light mb-4">
+          {/* Desktop — 3-col: Policy (left) | T&C (centre) | Sitemap (right) */}
+          <div className="hidden md:grid md:grid-cols-3 items-center text-body-md text-[var(--text-secondary)] font-light mb-4">
             <Link href="/policy" onClick={(e) => handleNavClick(e, '/policy')} className="hover:text-[var(--text-primary)] transition-colors">
               Privacy Policy
             </Link>
@@ -109,11 +109,20 @@ export default function Footer({ className = 'bg-base' }: { className?: string }
                 Terms &amp; Conditions
               </Link>
             </div>
-            <p className="text-right">&copy; {currentYear} {BUSINESS.name}. All rights reserved.</p>
+            <div className="text-right">
+              <Link href="/sitemap" onClick={(e) => handleNavClick(e, '/sitemap')} className="hover:text-[var(--text-primary)] transition-colors">
+                Sitemap
+              </Link>
+            </div>
           </div>
 
-          {/* Row 2 — Desktop: Integrate AI centered */}
-          <div className="hidden md:flex justify-center text-sm text-[var(--text-secondary)] font-light">
+          {/* Row 2 — Desktop: Copyright centered */}
+          <p className="hidden md:block text-center text-body-md text-[var(--text-secondary)] font-light mb-4">
+            &copy; {currentYear} {BUSINESS.name}. All rights reserved.
+          </p>
+
+          {/* Row 3 — Desktop: Integrate AI centered */}
+          <div className="hidden md:flex justify-center text-body-md text-[var(--text-secondary)] font-light">
             <span>Developed by&nbsp;</span>
             <a
               href="https://integrateai.app/"
@@ -126,12 +135,15 @@ export default function Footer({ className = 'bg-base' }: { className?: string }
           </div>
 
           {/* Mobile — centered, each on own row */}
-          <div className="flex flex-col items-center gap-4 md:hidden text-sm text-[var(--text-secondary)] font-light">
+          <div className="flex flex-col items-center gap-4 md:hidden text-body-md text-[var(--text-secondary)] font-light">
             <Link href="/policy" onClick={(e) => handleNavClick(e, '/policy')} className="hover:text-[var(--text-primary)] transition-colors">
               Privacy Policy
             </Link>
             <Link href="/terms" onClick={(e) => handleNavClick(e, '/terms')} className="hover:text-[var(--text-primary)] transition-colors">
               Terms &amp; Conditions
+            </Link>
+            <Link href="/sitemap" onClick={(e) => handleNavClick(e, '/sitemap')} className="hover:text-[var(--text-primary)] transition-colors">
+              Sitemap
             </Link>
             <p>&copy; {currentYear} {BUSINESS.name}. All rights reserved.</p>
             <div>

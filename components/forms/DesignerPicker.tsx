@@ -44,7 +44,7 @@ export default function DesignerPicker({ value, onChange, disabled }: DesignerPi
           bg-base
           border border-[var(--border)]
           rounded-none
-          text-sm leading-[var(--leading-normal)]
+          text-body-md
           transition-all duration-[var(--transition-fast)]
           focus:outline-none
           focus:border-[var(--border-dark)]
@@ -70,7 +70,7 @@ export default function DesignerPicker({ value, onChange, disabled }: DesignerPi
                                 onChange(designer.value);
                                 setIsOpen(false);
                             }}
-                            className={`w-full text-left px-4 py-3 text-sm hover:bg-base-secondary transition-colors border-b border-[var(--border)] last:border-b-0 ${value === designer.value ? "bg-base-secondary font-medium" : ""
+                            className={`w-full text-left px-4 py-3 text-body-md hover:bg-base-secondary transition-colors border-b border-[var(--border)] last:border-b-0 ${value === designer.value ? "bg-base-secondary font-medium" : ""
                                 }`}
                         >
                             {designer.label}

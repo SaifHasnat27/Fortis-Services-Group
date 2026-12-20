@@ -60,11 +60,7 @@ export default function Navbar({ className = 'bg-base' }: { className?: string }
               priority={false}
             />
           </Link>
-          {/* Below desktop: wordmark scales with screen width (13px on the narrowest phones,
-              up to its normal 16px from ~460px), so it's as big as the space allows and never
-              runs under the icons. Desktop keeps its own larger sizes. */}
-          {/* Wordmark is its own link (shared with the footer), so catch its click here:
-              same scroll-to-top on the home page as the logo. Footer untouched. */}
+          {/* Wordmark: scales 12-16px on mobile; click = scroll-to-top on home, like the logo */}
           <div className="min-w-0" onClickCapture={(e) => handleNavClick(e, '/')}>
             <Wordmark dark={false} className="max-md:[&_span]:text-[clamp(0.75rem,3.85vw,1rem)]" />
           </div>
@@ -81,7 +77,7 @@ export default function Navbar({ className = 'bg-base' }: { className?: string }
                     onClick={(e) => handleNavClick(e, link.href)}
                     aria-current={isActive ? 'page' : undefined}
                     className={`
-                      relative text-[0.8125rem] font-medium tracking-[0.08em] uppercase
+                      relative text-label-md font-medium uppercase
                       transition-colors duration-[var(--transition-fast)]
                       after:absolute after:bottom-[-3px] after:left-0 after:right-0
                       after:h-px after:origin-left
@@ -100,11 +96,9 @@ export default function Navbar({ className = 'bg-base' }: { className?: string }
           </ul>
 
           {/* Goes to the quote form on /contact (same as the mobile menu button) */}
-          <Link href="/contact#quote-form">
-            <Button variant="primary" size="md" tabIndex={-1}>
-              <span>Free Quote</span>
-            </Button>
-          </Link>
+          <Button variant="primary" size="md" href="/contact#quote-form">
+            <span>Free Quote</span>
+          </Button>
         </nav>
 
         {/* Mobile: one-tap call + menu toggle */}
@@ -148,9 +142,7 @@ export default function Navbar({ className = 'bg-base' }: { className?: string }
 
       <AnimatePresence>
         {isOpen && (
-          /* Full-screen mobile menu: fills from just under the bar to the bottom of the
-             screen on any device height. Same surface as the bar so they read as one.
-             Page scroll is locked while open (see effect above). */
+          /* Full-screen mobile menu; page scroll locked while open */
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -178,7 +170,7 @@ export default function Navbar({ className = 'bg-base' }: { className?: string }
                       onClick={(e) => handleNavClick(e, link.href)}
                       aria-current={isActive ? 'page' : undefined}
                       className={`
-                        block py-3 text-[0.8125rem] tracking-[0.1em] uppercase font-medium
+                        block py-3 text-label-md uppercase font-medium
                         border-b border-[var(--border)] last:border-0
                         transition-colors duration-[var(--transition-fast)]
                         ${isActive
@@ -197,11 +189,9 @@ export default function Navbar({ className = 'bg-base' }: { className?: string }
             {/* CTA pinned to the bottom, clear of the iPhone home indicator */}
             <div className="w-full section-wrapper pt-4 pb-[calc(2rem+env(safe-area-inset-bottom))]">
               {/* Goes to the quote form on /contact (not a call). The call option is the phone icon in the bar. */}
-              <Link href="/contact#quote-form" onClick={() => setIsOpen(false)} className="block">
-                <Button variant="primary" size="md" className="w-full justify-center" tabIndex={-1}>
-                  <span>Free Quote</span>
-                </Button>
-              </Link>
+              <Button variant="primary" size="md" href="/contact#quote-form" onClick={() => setIsOpen(false)} className="w-full justify-center">
+                <span>Free Quote</span>
+              </Button>
             </div>
           </motion.div>
         )}

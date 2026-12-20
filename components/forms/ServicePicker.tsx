@@ -54,7 +54,7 @@ export default function ServicePicker({ value, onChange, disabled, error }: Serv
                     text-[var(--text-primary)]
                     bg-base-secondary
                     border border-[var(--border)]
-                    rounded-none text-sm leading-[var(--leading-normal)]
+                    rounded-none text-body-md
                     transition-all duration-[var(--transition-fast)]
                     focus:outline-none focus:border-[var(--border-dark)]
                     focus:ring-1 focus:ring-[var(--color-black)]
@@ -64,13 +64,13 @@ export default function ServicePicker({ value, onChange, disabled, error }: Serv
                     ${error ? "border-red-600" : ""}
                 `}
             >
-                <span className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
+                <span className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
                     {value.length > 0 ? (
                         <>
                             {value.map((sel) => (
                                 <span
                                     key={sel.id}
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-bg-third text-[var(--text-primary)] border border-[var(--border)]"
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 text-body-sm bg-bg-third text-[var(--text-primary)] border border-[var(--border)]"
                                 >
                                     {sel.label}
                                     <span
@@ -104,7 +104,7 @@ export default function ServicePicker({ value, onChange, disabled, error }: Serv
                                 type="button"
                                 onClick={() => toggleService(name)}
                                 className={`
-                                    w-full text-left px-4 py-3 text-[0.6875rem] font-medium tracking-[0.12em] uppercase
+                                    w-full text-left px-4 py-3 text-label-sm font-medium uppercase
                                     border-b border-[var(--border)] last:border-b-0
                                     transition-colors duration-[var(--transition-fast)]
                                     ${isSelected

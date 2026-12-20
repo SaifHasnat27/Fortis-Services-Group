@@ -1,0 +1,100 @@
+/* Google Ads LP buttons. The LPs' own copy of the site button styles
+   (.btn-primary / .btn-outline in globals.css), so site button changes
+   don't reach the LPs. Type values come from LP_TOKENS (ui/styles.ts);
+   button-only values are set here. Colours stay shared with the site. */
+
+.btn {
+  /* Button values */
+  --lp-btn-px: 2rem;
+  --lp-btn-py: 0.9rem;
+  --lp-btn-gap: 0.5rem;
+  --lp-btn-radius: 0px;
+  --lp-btn-weight: 600;
+  --lp-btn-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --lp-btn-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --lp-btn-lift: -1px;
+  --lp-btn-press: 0.99;
+  --lp-btn-transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --lp-btn-primary-transition: 300ms cubic-bezier(0, 0, 0.2, 1);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lp-btn-gap);
+  font-family: var(--lp-font-body);
+  font-weight: var(--lp-btn-weight);
+  font-size: var(--lp-font-size-sm);
+  letter-spacing: var(--lp-tracking-wider);
+  text-transform: uppercase;
+  border-radius: var(--lp-btn-radius);
+  padding: var(--lp-btn-py) var(--lp-btn-px);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* gPrimary: teal fill, 1px border so it matches gSecondary's size. */
+.primary {
+  background: var(--color-accent);
+  color: var(--color-black);
+  border: var(--border-width) solid var(--border-dark);
+  box-shadow: var(--lp-btn-shadow);
+  transition:
+    transform var(--lp-btn-primary-transition),
+    background-color var(--lp-btn-primary-transition);
+}
+
+.primary:hover {
+  background: var(--color-accent-dim);
+  box-shadow: var(--lp-btn-shadow-hover);
+  transform: translateY(var(--lp-btn-lift));
+}
+
+.primary:active {
+  background: var(--color-accent-dim);
+  transform: scale(var(--lp-btn-press));
+  box-shadow: var(--lp-btn-shadow);
+}
+
+/* Mouse/trackpad: fill stays bright teal (no darken) and lifts 1px more. */
+@media (hover: hover) {
+  .primary:hover {
+    background-color: var(--color-accent);
+    translate: 0 var(--lp-btn-lift);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .primary:hover {
+    translate: 0 0;
+  }
+}
+
+/* gSecondary: outline button. */
+.secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--border-dark);
+  transition:
+    background var(--lp-btn-transition),
+    border-color var(--lp-btn-transition),
+    color var(--lp-btn-transition),
+    transform var(--lp-btn-transition);
+}
+
+.secondary:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--color-white);
+  color: var(--color-white);
+  transform: translateY(var(--lp-btn-lift));
+}
+
+.secondary:active {
+  background: rgba(255, 255, 255, 0.07);
+  transform: scale(var(--lp-btn-press));
+}

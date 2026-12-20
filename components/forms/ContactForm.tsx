@@ -23,7 +23,7 @@ const fieldBase = `
   bg-base-secondary
   border border-[var(--border)]
   rounded-none
-  text-sm leading-[var(--leading-normal)]
+  text-body-md
   placeholder:text-[var(--text-muted)]
   transition-all duration-[var(--transition-fast)]
   focus:outline-none
@@ -34,7 +34,7 @@ const fieldBase = `
 
 const labelBase = `
   block
-  text-[0.6875rem] font-medium tracking-[0.12em] uppercase
+  text-label-sm font-medium uppercase
   text-[var(--text-secondary)]
   mb-2
 `;
@@ -101,15 +101,15 @@ export default function ContactForm({ layout = "narrow" }: ContactFormProps) {
         className="flex flex-col items-start p-10 bg-base-secondary border border-[var(--border)] text-left"
       >
         <CircleCheck className="w-10 h-10 text-[var(--text-primary)] mb-5" aria-hidden="true" />
-        <h3 className="font-[family-name:var(--font-display)] text-2xl text-[var(--text-primary)] mb-2">
+        <h3 className="text-heading-sm text-[var(--text-primary)] mb-2">
           Thank you!
         </h3>
-        <p className="text-[var(--text-secondary)] font-light text-sm mb-8">
+        <p className="text-[var(--text-secondary)] font-light text-body-md mb-8">
           We&apos;ll be in touch with you very soon.
         </p>
         <button
           onClick={() => setStatus("idle")}
-          className="text-[0.6875rem] font-medium tracking-[0.12em] uppercase text-[var(--text-secondary)] border-b border-[var(--border)] pb-0.5 hover:text-[var(--text-primary)] hover:border-[var(--border-dark)] transition-all duration-[var(--transition-fast)]"
+          className="text-label-sm font-medium uppercase text-[var(--text-secondary)] border-b border-[var(--border)] pb-0.5 hover:text-[var(--text-primary)] hover:border-[var(--border-dark)] transition-all duration-[var(--transition-fast)]"
         >
           Send another message
         </button>
@@ -133,7 +133,7 @@ export default function ContactForm({ layout = "narrow" }: ContactFormProps) {
         placeholder="Your name"
       />
       {errors.name && (
-        <p role="alert" className="mt-2 text-xs text-red-600 tracking-wide">{errors.name.message}</p>
+        <p role="alert" className="mt-2 text-body-sm text-red-600">{errors.name.message}</p>
       )}
     </div>
   );
@@ -152,7 +152,7 @@ export default function ContactForm({ layout = "narrow" }: ContactFormProps) {
         placeholder="Your phone number"
       />
       {errors.phone && (
-        <p role="alert" className="mt-2 text-xs text-red-600 tracking-wide">{errors.phone.message}</p>
+        <p role="alert" className="mt-2 text-body-sm text-red-600">{errors.phone.message}</p>
       )}
     </div>
   );
@@ -171,7 +171,7 @@ export default function ContactForm({ layout = "narrow" }: ContactFormProps) {
         placeholder="your.email@example.com"
       />
       {errors.email && (
-        <p role="alert" className="mt-2 text-xs text-red-600 tracking-wide">{errors.email.message}</p>
+        <p role="alert" className="mt-2 text-body-sm text-red-600">{errors.email.message}</p>
       )}
     </div>
   );
@@ -188,7 +188,7 @@ export default function ContactForm({ layout = "narrow" }: ContactFormProps) {
         error={errors.services?.message}
       />
       {errors.services && (
-        <p role="alert" className="mt-2 text-xs text-red-600 tracking-wide">{errors.services.message}</p>
+        <p role="alert" className="mt-2 text-body-sm text-red-600">{errors.services.message}</p>
       )}
     </div>
   );
@@ -205,7 +205,7 @@ export default function ContactForm({ layout = "narrow" }: ContactFormProps) {
           disabled={status === "loading"}
         />
         {errors.preferredDate && (
-          <p role="alert" className="mt-2 text-xs text-red-600 tracking-wide">{errors.preferredDate.message}</p>
+          <p role="alert" className="mt-2 text-body-sm text-red-600">{errors.preferredDate.message}</p>
         )}
       </div>
       <div>
@@ -219,7 +219,7 @@ export default function ContactForm({ layout = "narrow" }: ContactFormProps) {
           disabled={status === "loading"}
         />
         {errors.preferredTime && (
-          <p role="alert" className="mt-2 text-xs text-red-600 tracking-wide">{errors.preferredTime.message}</p>
+          <p role="alert" className="mt-2 text-body-sm text-red-600">{errors.preferredTime.message}</p>
         )}
       </div>
     </div>
@@ -237,7 +237,7 @@ export default function ContactForm({ layout = "narrow" }: ContactFormProps) {
         error={!!errors.location}
       />
       {errors.location && (
-        <p role="alert" className="mt-2 text-xs text-red-600 tracking-wide">{errors.location.message}</p>
+        <p role="alert" className="mt-2 text-body-sm text-red-600">{errors.location.message}</p>
       )}
     </div>
   );
@@ -255,7 +255,7 @@ export default function ContactForm({ layout = "narrow" }: ContactFormProps) {
         placeholder="How can we help you?"
       />
       {errors.message && (
-        <p role="alert" className="mt-2 text-xs text-red-600 tracking-wide">{errors.message.message}</p>
+        <p role="alert" className="mt-2 text-body-sm text-red-600">{errors.message.message}</p>
       )}
     </div>
   );

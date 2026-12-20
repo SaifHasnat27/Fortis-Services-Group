@@ -1,20 +1,17 @@
-"use client";
-
-import React, { useRef } from 'react';
+import Link from 'next/link';
 import { getImageProps } from 'next/image';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import { motion } from 'framer-motion';
+import Reveal from '@/components/animations/Reveal';
 import { Shield, Heart, ClipboardCheck, MessageSquare } from 'lucide-react';
 import SectionWrapper from '@/components/ui/SectionWrapper';
+import SectionHeader from '@/components/ui/SectionHeader';
+import Card, { CardGrid } from '@/components/ui/Cards';
 import { BUSINESS } from '@/lib/constants';
-import PageBanner from '@/components/ui/PageBanner';
+import PageBanner from '@/components/banners/PageBanner';
 import { PAGE_BANNERS } from '@/lib/pageBannerData';
+import { buildMetadata } from '@/lib/seo';
+import PageSchema from '@/components/seo/PageSchema';
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger, useGSAP);
-}
+export const metadata = buildMetadata('about');
 
 const VALUES = [
   {
@@ -35,8 +32,6 @@ const VALUES = [
 ];
 
 export default function AboutPage() {
-  const container = useRef<HTMLDivElement>(null);
-
   // --- Reusable image props (placeholder images – replace with real fencing/glass photos later) ---
   const commonImageProps = {
     alt: "Fortis Services Group commercial asset maintenance and trade services",
@@ -56,42 +51,19 @@ export default function AboutPage() {
     props: { srcSet: mobilePracticeImageSrcSet },
   } = getImageProps({ ...commonImageProps, src: '/images/about/our-practice-mobile.webp' });
 
-  useGSAP(
-    () => {
-      const revealSections = gsap.utils.toArray('.scroll-reveal');
-      revealSections.forEach((section: any) => {
-        gsap.from(section.children, {
-          y: 40,
-          opacity: 0,
-          stagger: 0.15,
-          duration: 0.8,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: section, start: 'top 85%' },
-        });
-      });
-    },
-    { scope: container }
-  );
-
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.4 }}
-      className="w-full"
-      ref={container}
-    >
+    <div className="w-full">
+      <PageSchema page="about" />
       <PageBanner {...PAGE_BANNERS.about} />
 
       {/* Our Story – two‑column with image */}
       <SectionWrapper className="bg-base-secondary">
-        <div className="scroll-reveal grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] tracking-[-0.02em] text-[var(--text-primary)] mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <Reveal index={0}>
+            <h2 className="text-heading-lg text-[var(--text-primary)] mb-8">
               Built on the Belief That Maintenance Should Never Be a Distraction
             </h2>
-            <div className="prose prose-stone text-[var(--text-secondary)] font-light leading-relaxed space-y-6 text-sm">
+            <div className="prose prose-stone text-[var(--text-secondary)] font-light text-body-md space-y-6">
               <p>
                 Most businesses spend more time managing maintenance than they realise. Chasing different contractors, re-explaining the same problem, juggling separate invoices for plumbing, electrical and refrigeration — it adds up. Fortis Services Group was built to remove that friction entirely.
               </p>
@@ -102,8 +74,8 @@ export default function AboutPage() {
                 Our team works with vetted, qualified tradespeople and manages every job from request through to resolution. You focus on your business. We handle the rest.
               </p>
             </div>
-          </div>
-          <div className="relative aspect-square md:aspect-[5/4] rounded-[var(--radius-card)] overflow-hidden">
+          </Reveal>
+          <Reveal index={1} className="relative aspect-square md:aspect-[5/4] rounded-[var(--radius-card)] overflow-hidden">
             <picture>
               <source media={`(max-width: ${BUSINESS.mobileBreakpoint}px)`} srcSet={mobileStoryImageSrcSet} />
               <source media={`(min-width: ${BUSINESS.mobileBreakpoint + 1}px)`} srcSet={desktopStoryImageSrcSet} />
@@ -113,50 +85,49 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </picture>
-          </div>
+          </Reveal>
         </div>
       </SectionWrapper>
 
       {/* Our Values – left‑aligned cards */}
       <SectionWrapper className="bg-base-secondary">
-        <div className="scroll-reveal">
-          <div className="mb-14">
-            <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] tracking-[-0.02em] text-[var(--text-primary)]">
-              Our Values
-            </h2>
-          </div>
+        <Reveal>
+          <SectionHeader title="Our Values" />
+        </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {VALUES.map((val) => {
-              const Icon = val.icon;
-              return (
-                <div key={val.title} className="card text-left">
+        <CardGrid>
+          {VALUES.map((val, index) => {
+            const Icon = val.icon;
+            return (
+              <Reveal key={val.title} index={index} className="h-full">
+                <Card hover="simple" className="text-left h-full">
                   <div className="w-14 h-14 rounded-full bg-base-secondary flex items-center justify-center mb-7">
                     <Icon className="w-5 h-5 text-[var(--text-primary)]" />
                   </div>
-                  <h3 className="font-[family-name:var(--font-display)] text-2xl text-[var(--text-primary)] mb-3">
+                  <h3 className="text-heading-sm text-[var(--text-primary)] mb-3">
                     {val.title}
                   </h3>
-                  <p className="text-[var(--text-secondary)] font-light text-sm leading-[var(--leading-relaxed)]">
+                  <p className="text-[var(--text-secondary)] font-light text-body-md">
                     {val.desc}
                   </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+                </Card>
+              </Reveal>
+            );
+          })}
+        </CardGrid>
       </SectionWrapper>
 
       {/* Our Process (was "Our Practice") */}
       <SectionWrapper className="bg-base-secondary">
-        <div className="scroll-reveal flex flex-col lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
-          {/* Mobile-only header */}
-          <h2 className="lg:hidden font-[family-name:var(--font-display)] text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] tracking-[-0.02em] text-[var(--text-primary)] mb-8">
-            Our Process: You Reach Out. We Handle the Rest.
-          </h2>
+        <div className="flex flex-col lg:grid lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-16">
+          <Reveal index={0} className="lg:col-start-2 lg:row-start-2">
+            <h2 className="text-heading-lg text-[var(--text-primary)] mb-8">
+              Our Process: You Reach Out. We Handle the Rest.
+            </h2>
+          </Reveal>
 
           {/* Image */}
-          <div className="relative aspect-square md:aspect-[5/4] rounded-[var(--radius-card)] overflow-hidden mb-16 lg:mb-0">
+          <Reveal index={1} className="relative aspect-square md:aspect-[5/4] rounded-[var(--radius-card)] overflow-hidden mb-16 lg:mb-0 lg:col-start-1 lg:row-start-1 lg:row-span-4">
             <picture>
               <source media={`(max-width: ${BUSINESS.mobileBreakpoint}px)`} srcSet={mobilePracticeImageSrcSet} />
               <source media={`(min-width: ${BUSINESS.mobileBreakpoint + 1}px)`} srcSet={desktopPracticeImageSrcSet} />
@@ -166,17 +137,13 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </picture>
-          </div>
+          </Reveal>
 
           {/* Content */}
-          <div>
-            {/* Desktop-only header */}
-            <h2 className="hidden lg:block font-[family-name:var(--font-display)] text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] tracking-[-0.02em] text-[var(--text-primary)] mb-8">
-              Our Process: You Reach Out. We Handle the Rest.
-            </h2>
-            <div className="prose prose-stone text-[var(--text-secondary)] font-light leading-relaxed mb-8 space-y-4 text-sm">
+          <Reveal index={2} className="lg:col-start-2 lg:row-start-3">
+            <div className="prose prose-stone text-[var(--text-secondary)] font-light text-body-md mb-8 space-y-4">
               <p>
-                We make commercial asset maintenance simple, transparent and genuinely effortless to manage.
+                We make commercial property maintenance simple, transparent and genuinely effortless to manage.
               </p>
               <p>
               <strong className="font-semibold text-[var(--text-primary)]">How It Works:</strong>
@@ -191,25 +158,25 @@ export default function AboutPage() {
                 3. Every job is closed with a service report. Compliance obligations are tracked, recurring issues are flagged, and your asset register stays current.
               </p>
             </div>
-            <a
-              href="/contact"
+            <Link
+              href="/contact#quote-form"
               className="block group"
             >
-              <div className="flex items-center gap-4 p-6 bg-base rounded-[var(--radius-card)] border border-[var(--border)] transition-all duration-[var(--transition-base)] hover:border-[var(--accent)] hover:shadow-md cursor-pointer">
-                <MessageSquare className="w-6 h-6 text-[var(--accent)] shrink-0 transition-transform group-hover:scale-110" />
+              <Card size="sm" hover="special" className="flex items-center gap-4 cursor-pointer">
+                <MessageSquare className="w-6 h-6 text-[var(--color-white)] shrink-0 transition-transform group-hover:scale-110" />
                 <div>
-                  <h3 className="font-medium text-[var(--text-primary)] mb-1 group-hover:text-[var(--accent)] transition-colors">
+                  <h3 className="font-medium text-[var(--text-primary)] mb-1">
                     Request a Free Quote
                   </h3>
-                  <p className="text-[var(--text-secondary)] font-light text-sm">
+                  <p className="text-[var(--text-secondary)] font-light text-body-md">
                     Tell us about your site and requirements. We will get back to you within 24 hours.
                   </p>
                 </div>
-              </div>
-            </a>
-          </div>
+              </Card>
+            </Link>
+          </Reveal>
         </div>
       </SectionWrapper>
-    </motion.div>
+    </div>
   );
 }

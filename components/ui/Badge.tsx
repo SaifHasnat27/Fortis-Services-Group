@@ -12,8 +12,8 @@ export default function Badge({
       className={`
         inline-block
         px-4 py-1
-        text-[0.6875rem] font-medium
-        tracking-[0.2em] uppercase
+        text-label-sm font-medium
+        uppercase
         bg-base-secondary
         text-[var(--text-muted)]
         border border-[var(--border)]

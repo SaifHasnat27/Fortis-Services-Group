@@ -1,23 +1,12 @@
 @import "tailwindcss";
 
-/* ====================================================================
-   FORTIS SERVICES GROUP — Design Token System
-   Theme: "Quiet Authority" — Premium Dark / Editorial Restraint
-   Philosophy: Luxury through restraint. Refined greyscale ladder does
-   the work; teal is a rare jewel, not a coat of paint. Soft off-white
-   text, near-invisible hairlines, generous space, whisper-soft motion.
-   ==================================================================== */
+/* ==== FSG DESIGN TOKENS (shared with Google Ads LPs) ==== */
 
 :root {
 
-  /* ------------------------------------------------------------------
-     PRIMITIVES — Raw scale, never used directly in components
-     ------------------------------------------------------------------ */
+  /* ---- PRIMITIVES: raw values, components use the semantic tokens below ---- */
 
-  /* Neutrals — A deliberate tonal staircase with the faintest cool
-     undertone. Not flat. Each step is intentional. Off-white at the
-     top (never harsh pure white), true near-black at the bottom.
-     The depth of a premium dark theme lives in THIS ladder.           */
+  /* Neutrals */
   --color-white:        #FFFFFF;
   --color-black:        #000000;
   --color-neutral-50:   #F4F4F5;   /* Soft off-white — primary text       */
@@ -32,24 +21,16 @@
   --color-neutral-900:  #101012;   /* Deep panel                          */
   --color-neutral-950:  #0A0A0B;   /* Pure deep near-black                */
 
-  /* Accent — FSG Teal. The rare jewel. Appears on ~5% of surface area.
-     When it shows, the eye snaps to it. Primary CTA + a signal moment
-     or two per page. Never the default for headings or borders.        */
-  --color-accent:       #2DDCD2;        /* FSG teal — the jewel             */
-  --color-accent-dim:   #1FBFB6;        /* teal-600 — hover / pressed        */
+  /* Accent: FSG teal, use sparingly (main CTA, rare highlights) */
+  --color-accent:       #2DDCD2;
+  --color-accent-dim:   #1FBFB6;        /* hover / pressed */
   --color-accent-glow:  rgba(45, 220, 210, 0.16);
 
-  /* ------------------------------------------------------------------
-     SEMANTIC TOKENS — What components actually consume
-     ------------------------------------------------------------------ */
+  /* ---- SEMANTIC TOKENS: what components use ---- */
 
-  /* · · · Backgrounds · · ·
-     A quiet two-step lift. Canvas is near-black; cards rise just enough
-     to register as a distinct surface. Subtlety is the point — the
-     separation should be felt more than seen.                          */
-
-  --bg-secondary:   #0A0A0B;                          /* Page base — the canvas              */
-  --bg-primary:     #131316;                          /* Cards / panels — a quiet lift       */
+  /* Backgrounds */
+  --bg-secondary:   #0A0A0B;                          /* Page base                           */
+  --bg-primary:     #131316;                          /* Cards / panels                      */
 
 
   --bg-third:           var(--color-neutral-700);    /* #27272B — Dropdowns / elevated UI   */
@@ -68,32 +49,21 @@
   --bg-design3b: #0D1117;
 
 
-  /* · · · Text · · ·
-     Three deliberate tiers with real contrast steps between them.
-     Primary is SOFT off-white (#F4F4F5) — never harsh pure white,
-     so headlines feel refined, not glaring. Secondary clearly dims.
-     Muted is a quiet grey for labels. This hierarchy = sophistication. */
-
+  /* Text */
   --text-primary:       var(--color-neutral-50);     /* #F4F4F5 — Headlines, key body        */
   --text-secondary:     var(--color-neutral-300);    /* #9A9AA1 — Supporting body copy       */
-  --text-muted:         var(--color-neutral-400);    /* #6B6B72 — Labels, captions           */
+  --text-muted:         var(--color-neutral-400);    /* #828289 — Labels, captions           */
   --text-inverse:       var(--color-neutral-950);    /* #0A0A0B — Dark text on light surface */
   --text-accent:        var(--color-accent);         /* FSG teal — rare key labels only      */
 
-  /* · · · Borders · · ·
-     Near-invisible neutral hairlines — the quiet luxury detail.
-     Teal is reserved for --border-accent (special moments only).
-     A whisper-thin line reads as crafted; a bright line reads as loud. */
-
-  --border-width:       1px;                         /* Global border thickness — change here to update everywhere */
+  /* Borders */
+  --border-width:       1px;                         /* Global border thickness              */
   --border:             rgba(255, 255, 255, 0.07);   /* Default card border — hairline       */
   --border-light:       rgba(255, 255, 255, 0.04);   /* Subtle section divider               */
   --border-dark:        rgba(255, 255, 255, 0.16);   /* Hover / focus border — gently warms  */
   --border-accent:      var(--color-accent);         /* Teal — rare special elements only    */
 
-  /* · · · Shadows · · ·
-     Soft, deep, diffuse. Premium shadows are felt, not seen — a gentle
-     pool of dark beneath a surface, never a harsh hard edge.           */
+  /* Shadows (LP .card / buttons; main-site cards use none) */
 
   --shadow-card:        0 1px 2px  rgba(0, 0, 0, 0.40),
                         0 8px 24px rgba(0, 0, 0, 0.35);
@@ -104,69 +74,49 @@
   --shadow-btn:         0 1px 3px  rgba(0, 0, 0, 0.35);
   --shadow-btn-hover:   0 4px 16px rgba(0, 0, 0, 0.45);
 
-  /* · · · Typography · · ·
-     Syne = geometric display character, used BIG and sparing.
-     Inter = clean, neutral body. The contrast between a large confident
-     headline and small wide-tracked uppercase labels is what reads as
-     editorial sophistication.                                          */
+  /* Font roles (fonts loaded in app/layout.tsx). Text sizes: see TEXT TOKENS */
+  --font-display:       var(--font-syne);
+  --font-body:          var(--font-inter);
 
-  --font-display:       'Syne', system-ui, sans-serif;
-  --font-body:          'Inter', system-ui, sans-serif;
+  /* Line height (used by the text tokens) */
+  --line-height-tight:      1.1;
+  --line-height-snug:       1.25;
+  --line-height-normal:     1.6;
+  --line-height-relaxed:    1.75;
+  --line-height-loose:      1.9;
 
-  --font-size-hero:     clamp(3rem, 8vw, 6rem);
-  --font-size-display:  clamp(2.25rem, 4vw, 3rem);
-  --font-size-title:    clamp(1.5rem, 2.5vw, 2rem);
-  --font-size-body:     1rem;
-  --font-size-sm:       0.875rem;
-  --font-size-xs:       0.6875rem;
+  /* Letter spacing (used by the text tokens) */
+  --letter-spacing-tight:   -0.02em;
+  --letter-spacing-normal:  0em;
+  --letter-spacing-wide:    0.08em;
+  --letter-spacing-wider:   0.14em;
+  --letter-spacing-widest:  0.2em;
 
-  /* Line-heights — generous. Air between lines reads as premium.       */
-  --leading-tight:      1.1;
-  --leading-snug:       1.25;
-  --leading-normal:     1.6;
-  --leading-relaxed:    1.75;
-  --leading-loose:      1.9;
-
-  /* Tracking — tight on the big stuff, wide on small uppercase labels.
-     This split is the editorial signature.                            */
-  --tracking-tight:     -0.02em;
-  --tracking-normal:    0em;
-  --tracking-wide:      0.08em;
-  --tracking-wider:     0.14em;
-  --tracking-widest:    0.20em;
-
-  /* · · · Layout & Spacing · · ·
-     Generous, almost wasteful. Space is the cheapest luxury signal.    */
+  /* Layout: .section-wrapper uses the gutters (fixed rem) */
 
   --nav-height:              72px;
-  --section-padding-y:       7rem;
   --container-max:           100%;
   --container-max-width:     1920px;
-  --container-gutter-mobile: 6vw;
+  --container-gutter-mobile: 1rem;
   --container-gutter-tablet: 7vw;
-  --container-gutter-desktop:9vw;
+  --container-gutter-desktop:3rem;
 
-  /* · · · Shape · · ·
-     Zero radius = architectural precision. Confident edges.            */
+  /* Radius */
 
   --radius-card:        0px;
   --radius-btn:         0px;
   --radius-input:       0px;
 
-  /* · · · Transitions · · ·
-     Calm and eased. Premium motion moves slowly and confidently.
-     Nothing snaps; everything settles.                                 */
+  /* Transitions (duration + easing) */
 
   --transition-fast:    180ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-base:    320ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow:    480ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-reveal:  680ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce:  400ms cubic-bezier(0.2, 0.9, 0.4, 1.2);
 }
 
-/* ====================================================================
-   TAILWIND @theme BRIDGE
-   Maps CSS variables → Tailwind utility classes
-   ==================================================================== */
+/* ==== TAILWIND BRIDGE: CSS variables -> utility classes ==== */
 
 @theme inline {
 
@@ -223,7 +173,6 @@
 
   /* Spacing */
   --spacing-nav:          var(--nav-height);
-  --spacing-section:      var(--section-padding-y);
 
   /* Radii */
   --radius-card:          var(--radius-card);
@@ -235,45 +184,128 @@
   --transition-slow:      var(--transition-slow);
 }
 
-/* ====================================================================
-   BASE STYLES
-   ==================================================================== */
+/* ==== TEXT TOKENS: the only text sizes to use (size + line height + letter spacing) ==== */
+
+@theme static {
+  /* Headings (2xl = short page titles, e.g. SEO page heroes) */
+  --text-heading-2xl:                 clamp(2.5rem, 5vw, 4rem);                      /* 40 -> 64px */
+  --text-heading-2xl--line-height:    var(--line-height-tight);
+  --text-heading-2xl--letter-spacing: var(--letter-spacing-tight);
+
+  --text-heading-xl:                 clamp(2.25rem, 1.8333rem + 1.8519vw, 3.5rem);  /* 36 -> 56px */
+  --text-heading-xl--line-height:     var(--line-height-tight);
+  --text-heading-xl--letter-spacing:  var(--letter-spacing-tight);
+
+  --text-heading-lg:                  clamp(2.25rem, 4vw, 3rem);                     /* 36 -> 48px */
+  --text-heading-lg--line-height:     var(--line-height-tight);
+  --text-heading-lg--letter-spacing:  var(--letter-spacing-tight);
+
+  --text-heading-md:                  clamp(1.75rem, 3vw, 2.5rem);                   /* 28 -> 40px */
+  --text-heading-md--line-height:     var(--line-height-tight);
+  --text-heading-md--letter-spacing:  var(--letter-spacing-tight);
+
+  --text-heading-sm:                  1.5rem;                                        /* 24px */
+  --text-heading-sm--line-height:     var(--line-height-snug);
+  --text-heading-sm--letter-spacing:  var(--letter-spacing-normal);
+
+  --text-heading-xs:                  clamp(1.125rem, 1.6vw, 1.25rem);               /* 18 -> 20px */
+  --text-heading-xs--line-height:     var(--line-height-snug);
+  --text-heading-xs--letter-spacing:  var(--letter-spacing-normal);
+
+  /* Body */
+  --text-body-xl:                     clamp(1rem, 0.9167rem + 0.3704vw, 1.25rem);    /* 16 -> 20px */
+  --text-body-xl--line-height:        var(--line-height-relaxed);
+  --text-body-xl--letter-spacing:     var(--letter-spacing-normal);
+
+  --text-body-lg:                     1rem;                                          /* 16px */
+  --text-body-lg--line-height:        var(--line-height-normal);
+  --text-body-lg--letter-spacing:     var(--letter-spacing-normal);
+
+  --text-body-md:                     0.875rem;                                      /* 14px */
+  --text-body-md--line-height:        var(--line-height-relaxed);
+  --text-body-md--letter-spacing:     var(--letter-spacing-normal);
+
+  --text-body-sm:                     0.75rem;                                       /* 12px */
+  --text-body-sm--line-height:        var(--line-height-normal);
+  --text-body-sm--letter-spacing:     var(--letter-spacing-normal);
+
+  /* Labels (use with uppercase) */
+  --text-label-lg:                    0.875rem;                                      /* 14px, buttons */
+  --text-label-lg--line-height:       var(--line-height-normal);
+  --text-label-lg--letter-spacing:    var(--letter-spacing-wider);
+
+  --text-label-md:                    0.8125rem;                                     /* 13px, nav */
+  --text-label-md--line-height:       var(--line-height-normal);
+  --text-label-md--letter-spacing:    var(--letter-spacing-wide);
+
+  --text-label-sm:                    0.6875rem;                                     /* 11px, small labels */
+  --text-label-sm--line-height:       var(--line-height-normal);
+  --text-label-sm--letter-spacing:    var(--letter-spacing-wider);
+}
+
+/* ==== SPACING TOKENS: section padding (py-section-*) + card grid gap (gap-grid) ==== */
+
+@theme static {
+  --spacing-section-sm:  2rem;     /* 32px phone,  48px desktop  tight bands */
+  --spacing-section-md:  3rem;     /* 48px phone,  80px desktop  default     */
+  --spacing-section-lg:  5rem;     /* 80px phone, 112px desktop  roomy       */
+  --spacing-grid:        1.75rem;  /* 28px gap between cards in a grid       */
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --spacing-section-sm:  3rem;
+    --spacing-section-md:  5rem;
+    --spacing-section-lg:  7rem;
+  }
+}
+
+/* Text token fonts: headings = display, body + labels = body */
+@layer components {
+  .text-heading-2xl, .text-heading-xl, .text-heading-lg, .text-heading-md,
+  .text-heading-sm, .text-heading-xs {
+    font-family: var(--font-display);
+  }
+  .text-body-xl, .text-body-lg, .text-body-md, .text-body-sm,
+  .text-label-lg, .text-label-md, .text-label-sm {
+    font-family: var(--font-body);
+  }
+}
+
+/* ==== BASE STYLES ==== */
 
 body {
   background: var(--bg-secondary);
   color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: var(--font-size-body);
-  line-height: var(--leading-normal);
+  font-size: var(--text-body-lg);
+  line-height: var(--text-body-lg--line-height);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Syne renders crisply — subpixel smoothing for display use */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Selection — teal brand tint, restrained */
+/* Text selection */
 ::selection {
   background: var(--color-accent-glow);
   color: var(--text-primary);
 }
 
-/* Scrollbar — minimal, on theme */
+/* Scrollbar */
 ::-webkit-scrollbar        { width: 6px; }
 ::-webkit-scrollbar-track  { background: var(--bg-secondary); }
 ::-webkit-scrollbar-thumb  { background: var(--color-neutral-700); border-radius: 0; }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-neutral-600); }
 
-/* ====================================================================
-   COMPONENT LAYER
-   ==================================================================== */
+/* ==== COMPONENT LAYER ==== */
 
 @layer components {
 
-  /* ---- Cards ---- */
+  /* ---- Cards (legacy, LPs only; main site uses <Card>) ---- */
 
   .card {
     background: var(--bg-primary);
@@ -286,15 +318,13 @@ h1, h2, h3, h4, h5, h6 {
       border-color var(--transition-base);
   }
 
-  /* Hover — a calm lift and a gently warming hairline. No colour flash.
-     Restraint reads as premium; the movement whispers.                */
   .card:hover {
     transform:    translateY(-3px);
     box-shadow:   var(--shadow-card-hover);
     border-color: var(--border-dark);
   }
 
-  /* Light reverse card — for contrast sections */
+  /* Light card */
   .card-reverse {
     background: var(--bg-dark);
     color:      var(--text-inverse);
@@ -313,8 +343,7 @@ h1, h2, h3, h4, h5, h6 {
 
   /* ---- Buttons ---- */
 
-  /* Primary — teal on dark. THE jewel. The one bold moment per view.
-     This is where the brand colour earns its keep.                    */
+  /* Primary: teal */
   .btn-primary {
     display:         inline-flex;
     align-items:     center;
@@ -322,8 +351,9 @@ h1, h2, h3, h4, h5, h6 {
     gap:             0.5rem;
     font-family:     var(--font-body);
     font-weight:     600;
-    font-size:       var(--font-size-sm);
-    letter-spacing:  var(--tracking-wider);
+    font-size:       var(--text-label-lg);
+    line-height:     var(--text-label-lg--line-height);
+    letter-spacing:  var(--text-label-lg--letter-spacing);
     text-transform:  uppercase;
     background:      var(--color-accent);
     color:           var(--color-black);
@@ -352,8 +382,7 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: var(--shadow-btn);
   }
 
-  /* Outline — quiet ghost. Neutral hairline at rest, warms on hover.
-     Calm and restrained — not a teal-shouting secondary.              */
+  /* Outline: ghost on dark */
   .btn-outline {
     display:         inline-flex;
     align-items:     center;
@@ -361,8 +390,9 @@ h1, h2, h3, h4, h5, h6 {
     gap:             0.5rem;
     font-family:     var(--font-body);
     font-weight:     600;
-    font-size:       var(--font-size-sm);
-    letter-spacing:  var(--tracking-wider);
+    font-size:       var(--text-label-lg);
+    line-height:     var(--text-label-lg--line-height);
+    letter-spacing:  var(--text-label-lg--letter-spacing);
     text-transform:  uppercase;
     background:      transparent;
     color:           var(--text-primary);
@@ -391,7 +421,7 @@ h1, h2, h3, h4, h5, h6 {
     transform:  scale(0.99);
   }
 
-  /* Light — dark button on white/light surface */
+  /* Light: dark button on light surface */
   .btn-light {
     display:         inline-flex;
     align-items:     center;
@@ -399,8 +429,9 @@ h1, h2, h3, h4, h5, h6 {
     gap:             0.5rem;
     font-family:     var(--font-body);
     font-weight:     600;
-    font-size:       var(--font-size-sm);
-    letter-spacing:  var(--tracking-wider);
+    font-size:       var(--text-label-lg);
+    line-height:     var(--text-label-lg--line-height);
+    letter-spacing:  var(--text-label-lg--letter-spacing);
     text-transform:  uppercase;
     background:      var(--bg-pure-black);
     color:           var(--color-white);
@@ -425,7 +456,7 @@ h1, h2, h3, h4, h5, h6 {
     transform:  scale(0.99);
   }
 
-  /* Outline-light — ghost button on light surface */
+  /* Outline-light: ghost on light surface */
   .btn-outline-light {
     display:         inline-flex;
     align-items:     center;
@@ -433,8 +464,9 @@ h1, h2, h3, h4, h5, h6 {
     gap:             0.5rem;
     font-family:     var(--font-body);
     font-weight:     600;
-    font-size:       var(--font-size-sm);
-    letter-spacing:  var(--tracking-wider);
+    font-size:       var(--text-label-lg);
+    line-height:     var(--text-label-lg--line-height);
+    letter-spacing:  var(--text-label-lg--letter-spacing);
     text-transform:  uppercase;
     background:      transparent;
     color:           var(--text-inverse);
@@ -460,7 +492,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Focus ring — teal accent, on brand, accessible */
+/* Button focus ring */
 .btn-primary:focus-visible,
 .btn-outline:focus-visible,
 .btn-light:focus-visible,
@@ -469,9 +501,7 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: 3px;
 }
 
-/* ====================================================================
-   LAYOUT UTILITIES
-   ==================================================================== */
+/* ==== LAYOUT UTILITIES ==== */
 
 .section-wrapper {
   max-width:      var(--container-max);
@@ -486,12 +516,9 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* ====================================================================
-   TEXTURE & ATMOSPHERE
-   ==================================================================== */
+/* ==== TEXTURE & BACKGROUNDS ==== */
 
-/* Noise grain — subtle analogue texture on flat dark surfaces.
-   Keep opacity very low: present but subconscious.                    */
+/* Noise grain overlay */
 .noise-overlay {
   position:       absolute;
   inset:          0;
@@ -501,7 +528,7 @@ h1, h2, h3, h4, h5, h6 {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* Vignette — draws eye inward on hero sections */
+/* Vignette */
 .vignette {
   position:       absolute;
   inset:          0;
@@ -513,7 +540,7 @@ h1, h2, h3, h4, h5, h6 {
   );
 }
 
-/* Teal glow — for the rare accent element that earns a soft pulse */
+/* Teal glow */
 .accent-glow {
   box-shadow: 0 0 20px var(--color-accent-glow),
               0 0 40px rgba(45, 220, 210, 0.06);

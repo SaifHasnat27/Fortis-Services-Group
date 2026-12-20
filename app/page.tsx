@@ -1,74 +1,73 @@
-"use client";
-
-import React, { useRef } from 'react';
-import dynamic from 'next/dynamic';
 import SectionWrapper from '@/components/ui/SectionWrapper';
+import SectionHeader from '@/components/ui/SectionHeader';
+import Card from '@/components/ui/Cards';
 import QuickContact from '@/components/contact/QuickContact';
-import TestimonialsCarousel from '@/components/ui/TestimonialsCarousel';
-import HeroBanner from '@/components/ui/HeroBanner';
-import ServiceCards from '@/components/servicecards/ServiceCards';
-import FAQ from '@/components/servicecards/faq';
-const ContactForm = dynamic(() => import('@/components/forms/ContactForm'), {
-  ssr: false,
-});
-import HomeSpecialty from '@/components/layout/HomeSpecialty';
-import ICP from '@/components/servicecards/icp';
-import WhyUs from '@/components/servicecards/whyUs';
+import TestimonialsCarousel from '@/components/sections/TestimonialsCarousel';
+import HeroBanner from '@/components/banners/HeroBanner';
+import ServiceCards from '@/components/sections/ServiceCards';
+import FAQ from '@/components/faq/faq';
+import LazyContactForm from '@/components/lazyLoading/LazyContactForm';
+import HomeSpecialty from '@/components/sections/HomeSpecialty';
+import ListCards from '@/components/sections/ListCards';
+import * as site from '@/content/site';
+import { faqs } from '@/content/faqs';
+import Reveal from '@/components/animations/Reveal';
+import { buildMetadata } from '@/lib/seo';
+import PageSchema from '@/components/seo/PageSchema';
+
+export const metadata = buildMetadata('home');
 
 export default function Home() {
-  const container = useRef<HTMLDivElement>(null);
-
   return (
-    <div ref={container} className="w-full">
+    <div className="w-full">
+      <PageSchema page="home" />
 
       {/* 1. Hero */}
       <HeroBanner />
 
       {/* 2. Our Services */}
       <SectionWrapper className="bg-base-secondary" id="services-preview">
-        <div className="mb-14">
-          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] tracking-[-0.02em] text-left">Our Services</h2>
-        </div>
+        <Reveal>
+          <SectionHeader title="Our Services" />
+        </Reveal>
         <ServiceCards />
       </SectionWrapper>
 
       {/* 3. Who We Work With */}
-      <ICP />
+      <ListCards title="Who We Work With" items={site.industries} />
 
       {/* 4. Specialty Section */}
       <HomeSpecialty />
 
       {/* 5. Why Choose Us */}
-      <WhyUs />
+      <ListCards title="Why Choose Us" items={site.whyUs} />
 
       {/* 6. Google Reviews */}
       <TestimonialsCarousel />
 
       {/* 7. Contact Form */}
       <SectionWrapper id="contact-form" className="bg-base-secondary">
-        <div className="card !p-10 md:!p-12 hover:border-[var(--border-dark)] transition-colors duration-[var(--transition-fast)]">
-          <p className="text-[0.6875rem] font-medium tracking-[0.18em] uppercase text-[var(--text-muted)] mb-4">
-            We’re Here to Help
-          </p>
-          <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.02em] mb-8 text-[var(--text-primary)]">
-            Get a Free Quote
-          </h2>
-          <ContactForm layout="wide" />
-        </div>
+        <Reveal>
+          <Card size="lg" hover="simple">
+            <SectionHeader size="md" eyebrow="We’re Here to Help" title="Get a Free Quote" />
+            <LazyContactForm layout="wide" />
+          </Card>
+        </Reveal>
       </SectionWrapper>
 
       {/* 7. FAQs */}
       <SectionWrapper id="faq" className="bg-base-secondary">
-        <FAQ />
+        <Reveal>
+          <FAQ items={faqs.site} />
+        </Reveal>
       </SectionWrapper>
 
       {/* 8. Quick Contact */}
       <SectionWrapper className="bg-base-secondary" id="quick-contact">
-        {/* QuickContact reveals its own cards individually (per-card
-            whileInView, like ServiceCards), so it is not wrapped — wrapping it
-            would animate the block and then each card again on top, a visible
-            double animation. */}
-        <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] tracking-[-0.02em] mb-3 text-left">Get in Touch</h2>
+        {/* QuickContact reveals its own cards: don't wrap it in Reveal */}
+        <Reveal>
+          <SectionHeader title="Get in Touch" />
+        </Reveal>
         <QuickContact />
       </SectionWrapper>
 

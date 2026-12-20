@@ -1,16 +1,8 @@
 "use client";
 
-/* ────────────────────────────────────────────────────────────────
-   LP reviews: Google-style review cards.
-   Desktop (lg+): 3-card grid.
-   Mobile: ONE card that swaps review with the site carousel's fade
-   animation (same timings) + dots. Height locked to the longest
-   review so nothing jumps.
-   Review data: real Google reviews in components/googleAds/lib/reviewsLpData.ts.
-   ──────────────────────────────────────────────────────────────── */
+/* ---- LP reviews: desktop 3-card grid, mobile one-card carousel. Data: lib/reviewsLpData.ts ---- */
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import gsap from "gsap";
 import { Phone } from "lucide-react";
 import ButtonLp from "@/components/googleAds/ui/ButtonLp";
 import { BUSINESS } from "@/lib/constants";
@@ -22,15 +14,20 @@ import { H2_LP, QUOTE_LP } from "@/components/googleAds/ui/styles";
 
 const AUTOPLAY_MS = 4500;
 
+// Review swap: CSS fade out, swap at halfway, fade in
+const SWAP_MS = 300;
+const SWAP_OUT = "opacity-0 -translate-y-3 ease-[cubic-bezier(0.55,0.085,0.68,0.53)]";
+const SWAP_IN = "opacity-100 translate-y-0 ease-[cubic-bezier(0.215,0.61,0.355,1)]";
+
 // Google's star yellow (same as the "G" logo), so the rating reads as Google at a glance.
 const GOOGLE_STAR = "text-[#FBBC05]";
 
 const NAME_CLASS = "text-sm font-medium text-[var(--text-primary)]";
 
-function StarsRow({ starsRef }: { starsRef?: React.Ref<HTMLSpanElement> }) {
+function StarsRow({ starsClassName = "" }: { starsClassName?: string }) {
   return (
     <div className="flex items-center justify-between gap-4 mb-6">
-      <span ref={starsRef} className={`text-3xl tracking-widest ${GOOGLE_STAR}`} aria-label="5 stars">
+      <span className={`text-3xl tracking-[var(--lp-tracking-widest)] ${GOOGLE_STAR} ${starsClassName}`} aria-label="5 stars">
         ★★★★★
       </span>
       <GoogleIcon className="w-7 h-7 shrink-0" />
@@ -40,22 +37,20 @@ function StarsRow({ starsRef }: { starsRef?: React.Ref<HTMLSpanElement> }) {
 
 function MobileCarousel() {
   const [index, setIndex] = useState(0);
-  const textRef = useRef<HTMLDivElement>(null);
-  const starsRef = useRef<HTMLSpanElement>(null);
-  const tlRef = useRef<gsap.core.Timeline | null>(null);
+  const [visible, setVisible] = useState(true);
+  const swapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Fade out → swap → fade in (same timings as the site carousel).
-  // Stars and review animate together; the G logo stays put.
+  // Fade out, swap review at the halfway point, fade back in. Stars + review move; G logo stays put
   const transitionTo = useCallback((next: number) => {
-    if (!textRef.current || !starsRef.current) return;
-    const targets = [starsRef.current, textRef.current];
-    tlRef.current?.kill();
-    tlRef.current = gsap
-      .timeline()
-      .to(targets, { opacity: 0, y: -12, duration: 0.3, ease: "power2.in" })
-      .call(() => setIndex(next))
-      .to(targets, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" });
+    if (swapTimerRef.current) clearTimeout(swapTimerRef.current);
+    setVisible(false);
+    swapTimerRef.current = setTimeout(() => {
+      setIndex(next);
+      setVisible(true);
+    }, SWAP_MS);
   }, []);
+
+  const swap = `transition-[opacity,translate] duration-300 motion-reduce:transition-none ${visible ? SWAP_IN : SWAP_OUT}`;
 
   // Tap the card to pause; tap it again or anywhere outside to resume.
   const [paused, setPaused] = useState(false);
@@ -78,7 +73,7 @@ function MobileCarousel() {
   }, [index, paused, transitionTo]);
 
   useEffect(() => () => {
-    tlRef.current?.kill();
+    if (swapTimerRef.current) clearTimeout(swapTimerRef.current);
   }, []);
 
   const r = reviews[index];
@@ -90,8 +85,8 @@ function MobileCarousel() {
         onClick={() => setPaused((p) => !p)}
         className="bg-base p-8 border-[length:var(--border-width)] border-[color:var(--border)] cursor-pointer"
       >
-        <StarsRow starsRef={starsRef} />
-        <div ref={textRef} aria-live="polite" aria-atomic="true">
+        <StarsRow starsClassName={swap} />
+        <div className={swap} aria-live="polite" aria-atomic="true">
           {/* Height locked to the longest review: all quotes stacked invisibly in one cell */}
           <div className="grid">
             {reviews.map((rv) => (
@@ -131,7 +126,7 @@ export default function ReviewsLp() {
       <div className="mb-14">
         <h2 className={H2_LP}>
           Rated 5 Stars on Google{" "}
-          <span className={`whitespace-nowrap tracking-widest ${GOOGLE_STAR}`} aria-label="5 out of 5 stars">
+          <span className={`whitespace-nowrap tracking-[var(--lp-tracking-widest)] ${GOOGLE_STAR}`} aria-label="5 out of 5 stars">
             ★★★★★
           </span>
         </h2>

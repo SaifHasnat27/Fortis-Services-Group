@@ -157,7 +157,7 @@ export default function DatePicker({ value, onChange, disabled }: DatePickerProp
           bg-base-secondary
           border border-[var(--border)]
           rounded-none
-          text-sm leading-[var(--leading-normal)]
+          text-body-md
           placeholder:text-[var(--text-muted)]
           transition-all duration-[var(--transition-fast)]
           focus:outline-none
@@ -196,7 +196,7 @@ export default function DatePicker({ value, onChange, disabled }: DatePickerProp
                         >
                             <ChevronLeft className="w-4 h-4" />
                         </button>
-                        <span className="text-sm font-medium text-[var(--text-primary)]">
+                        <span className="text-body-md font-medium text-[var(--text-primary)]">
                             {MONTHS[viewMonth]} {viewYear}
                         </span>
                         <button
@@ -215,7 +215,7 @@ export default function DatePicker({ value, onChange, disabled }: DatePickerProp
                     {/* Day headers */}
                     <div className="grid grid-cols-7 px-2 pt-2 pb-1">
                         {DAYS.map((d) => (
-                            <div key={d} className="text-center text-xs text-[var(--text-muted)] py-1">
+                            <div key={d} className="text-center text-body-sm text-[var(--text-muted)] py-1">
                                 {d}
                             </div>
                         ))}
@@ -236,7 +236,7 @@ export default function DatePicker({ value, onChange, disabled }: DatePickerProp
                                     disabled={!selectable}
                                     onClick={() => selectable && handleSelect(day)}
                                     className={`
-                    h-9 md:h-8.5 text-sm flex items-center justify-center transition-colors
+                    h-9 md:h-8.5 text-body-md flex items-center justify-center transition-colors
                     ${selectable
                                             ? "hover:bg-base-secondary"
                                             : "text-[var(--text-muted)] cursor-not-allowed opacity-40"

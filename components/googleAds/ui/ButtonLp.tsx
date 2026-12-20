@@ -1,9 +1,13 @@
 import type { LucideIcon } from "lucide-react";
+import s from "./ButtonLp.module.css";
 
 /* ────────────────────────────────────────────────────────────────
    Google Ads LP button (plain link button).
-   gPrimary   → existing .btn-primary (teal) from globals.css
-   gSecondary → existing .btn-outline from globals.css
+   Self-contained: styles live in ButtonLp.module.css (the LPs' own copy
+   of the site button), so changes to the site's .btn-* classes in
+   globals.css don't reach the LPs.
+   gPrimary   → teal fill + hover shine
+   gSecondary → outline
 
    Tracking: same as the existing site buttons. A plain <a href> —
    GTM picks up tel: / mailto: / WhatsApp clicks by their URL.
@@ -23,18 +27,9 @@ const SHINE = [
   "motion-reduce:before:hidden",
 ].join(" ");
 
-/* gPrimary: 1px border (same as gSecondary at rest, no change on hover) so both buttons are
-   the exact same size; same 1px lift; fill stays bright teal (no murky darken). */
-const PRIMARY = [
-  "btn-primary",
-  "border border-[var(--border-dark)]",
-  "transition-[transform,background-color] duration-300 ease-out",
-  "hover:!bg-[var(--color-accent)] hover:-translate-y-px motion-reduce:hover:translate-y-0",
-  SHINE,
-].join(" ");
-
-/* gSecondary: existing .btn-outline hover only (border to white, 1px lift). No shine. */
-const SECONDARY = "btn-outline";
+/* gPrimary: teal fill + shine. gSecondary: outline, no shine. */
+const PRIMARY = `${s.btn} ${s.primary} ${SHINE}`;
+const SECONDARY = `${s.btn} ${s.secondary}`;
 
 const VARIANTS: Record<Variant, string> = {
   gPrimary: PRIMARY,

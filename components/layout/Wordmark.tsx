@@ -12,7 +12,7 @@ export default function Wordmark({
   const restColor = dark ? 'text-white/90' : 'text-[var(--text-primary)]';
   // Shared type styling — NO colour or weight here, so each span sets its own
   // cleanly with no class-collision.
-  const baseClasses = `font-[family-name:var(--font-display)] text-base md:text-xl xl:text-2xl leading-none uppercase transition-colors duration-300`;
+  const baseClasses = `font-display text-base md:text-xl xl:text-2xl leading-none uppercase transition-colors duration-300`;
 
   return (
     <Link href="/" className={`flex items-baseline gap-1.5 ${className}`}>

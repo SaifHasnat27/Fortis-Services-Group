@@ -111,7 +111,7 @@ export default function TimePicker({ value, onChange, selectedDate, disabled }: 
           bg-base-secondary
           border border-[var(--border)]
           rounded-none
-          text-sm leading-[var(--leading-normal)]
+          text-body-md
           placeholder:text-[var(--text-muted)]
           transition-all duration-[var(--transition-fast)]
           focus:outline-none
@@ -139,14 +139,14 @@ export default function TimePicker({ value, onChange, selectedDate, disabled }: 
                                     onChange(slot);
                                     setIsOpen(false);
                                 }}
-                                className={`w-full text-left px-4 py-3 text-sm hover:bg-base-secondary transition-colors ${value === slot ? "bg-base-secondary font-medium" : ""
+                                className={`w-full text-left px-4 py-3 text-body-md hover:bg-base-secondary transition-colors ${value === slot ? "bg-base-secondary font-medium" : ""
                                     }`}
                             >
                                 {formatDisplay(slot)}
                             </button>
                         ))
                     ) : (
-                        <p className="px-4 py-3 text-sm text-[var(--text-muted)]">No available times for today.</p>
+                        <p className="px-4 py-3 text-body-md text-[var(--text-muted)]">No available times for today.</p>
                     )}
                 </div>
             )}

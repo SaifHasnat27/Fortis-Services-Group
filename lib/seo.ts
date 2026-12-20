@@ -1,33 +1,7 @@
 import type { Metadata } from "next";
 import { BUSINESS } from "@/lib/constants";
 
-/* ────────────────────────────────────────────────────────────────
-   Central SEO copy for every page.
-
-   All titles/descriptions live here so there is ONE place to edit.
-   Phone/email/url are pulled from BUSINESS (constants.ts) so they
-   never drift out of sync.
-
-   Each page has a sibling layout.tsx that does:
-     export const metadata = buildMetadata("about");
-
-   This keeps the page.tsx files free to stay "use client" — a client
-   component cannot export metadata, but its layout can.
-
-   The root layout consumes PAGE_SEO.home for the site-wide default
-   title/description, so the homepage copy lives here too.
-
-   No <meta keywords> tag is emitted — Google has ignored it since 2009
-   and it only leaks the target list to competitors. Each entry keeps a
-   "Targets:" comment instead, so the keyword research stays visible to
-   whoever edits the copy without shipping anything to the browser.
-
-   House rules for editing:
-     - Title 50-60 chars. What you write here is exactly what renders —
-       there is no title template and no brand suffix appended.
-     - Description 150-160 chars, key message inside the first 120
-     - Front-load the primary keyword; write for the click, not the bot
-   ──────────────────────────────────────────────────────────────── */
+/* ---- Page SEO: title 50-60 chars, description 150-160 (key message in first 120), schemaSummary = plain facts for AI (schema) ---- */
 
 export type PageKey =
   | "home"
@@ -36,85 +10,78 @@ export type PageKey =
   | "contact"
   | "areasServed"
   | "policy"
-  | "terms";
+  | "terms"
+  | "sitemap";
 
 interface PageSeo {
   title: string;
   description: string;
-  /** Path only, e.g. "/about". Home is "/". */
-  canonical: string;
+  schemaSummary: string; // what this page really is, for AI tools reading schema. Not the meta description
+  canonical: string; // path only, e.g. "/about"
+  ogImage?: string; // optional per-page share image (1200x630, in /public). Defaults to DEFAULT_OG_IMAGE
 }
+
+/* ---- Default share image (Open Graph + Twitter): 1200x630 JPG in public/images/og ---- */
+const DEFAULT_OG_IMAGE = "/images/og/default.jpg";
 
 export const PAGE_SEO: Record<PageKey, PageSeo> = {
   home: {
-    // Targets: commercial refrigeration repair, cold room repairs,
-    // commercial fridge repair, facilities maintenance,
-    // commercial hvac service, commercial refrigeration maintenance,
-    // emergency fridge repairs
-    title: "Commercial Refrigeration Repair & Facilities Maintenance Sydney",
-    description:
-      "Cold room repairs, commercial fridge repair and commercial HVAC service across Sydney. 24/7 emergency response and full facilities maintenance. Free quote.",
+    title: "Refrigeration Repairs & Property Maintenance Sydney",
+    description: `Refrigeration repairs and property maintenance for Sydney businesses. Licensed technicians. 24/7 emergency response. Call ${BUSINESS.phone}.`,
+    schemaSummary: `${BUSINESS.name} is a commercial refrigeration repair and property maintenance company serving businesses across Sydney, Wollongong and the Central Coast. It provides refrigeration and air conditioning repairs by ARC licensed technicians, electrical, plumbing and general property maintenance, managed through one helpdesk with 24/7 emergency response.`,
     canonical: "/",
   },
   about: {
-    // Targets: facilities maintenance, commercial refrigeration repair,
-    // commercial air conditioning service, commercial property maintenance,
-    // commercial building maintenance
-    title: "About Us | Facilities Maintenance & Refrigeration Repair Sydney",
+    title: `About ${BUSINESS.name} | Refrigeration & Maintenance`,
     description:
-      "Sydney specialists in commercial refrigeration repair, commercial air conditioning service and facilities maintenance. Reliable, transparent, accountable.",
+      "Over 20 years of experience helping Sydney businesses stay operational and compliant with expert refrigeration repairs and property maintenance.",
+    schemaSummary: `About ${BUSINESS.name}: a commercial refrigeration repairs and property maintenance company with over 20 years of experience. It works with hospitality venues, manufacturing and warehousing sites, high-rise offices, aged care facilities and retail businesses, coordinating every trade through a single point of contact.`,
     canonical: "/about",
   },
   services: {
-    // Targets: commercial refrigeration repair, cool room repair,
-    // commercial freezer repair, commercial cooler repair,
-    // commercial ice machine repair, cool room installation,
-    // commercial air conditioning maintenance, commercial air conditioning
-    // repairs, commercial hvac repair, commercial air conditioning
-    // installation, heat pump repair, heat pump service,
-    // facilities maintenance, property maintenance
-    title: "Commercial Refrigeration, HVAC & Facilities Maintenance Sydney",
+    title: "Property Maintenance & Refrigeration Repair Services Sydney",
     description:
-      "Cool room repair, commercial freezer repair, commercial air conditioning maintenance and property maintenance across Sydney. 24/7 callout. Get a free quote.",
+      "Licensed technicians for refrigeration repairs, property maintenance, electrical, plumbing and every other trade, available 24/7 across Sydney.",
+    schemaSummary: `The commercial services ${BUSINESS.name} provides: refrigeration repairs, commercial property maintenance, electrical services, plumbing services, air conditioning repairs, and every other trade service required for commercial property maintenance, including carpentry, painting, flooring, roofing, cleaning, pest control, landscaping and security. Available across Sydney, Wollongong, the Central Coast and surrounding regions.`,
     canonical: "/services",
   },
   contact: {
-    // Targets: emergency fridge repairs, emergency air conditioning repair,
-    // emergency ac repair, 24 7 air conditioning repair, cold room repairs,
-    // commercial refrigeration repair, commercial hvac repair,
-    // facilities maintenance
-    title: "Contact Us | Commercial Refrigeration & HVAC Sydney",
-    description: `Get a free quote or book a 24/7 emergency callout for commercial refrigeration, cold room and HVAC repairs across Sydney. Call ${BUSINESS.phone} today.`,
+    title: `Contact ${BUSINESS.name} | 24/7 Repairs & Free Quotes`,
+    description: `Request a free quote, book a repair or report an urgent breakdown. Our helpdesk is available 24/7 for Sydney businesses. Call ${BUSINESS.phone}.`,
+    schemaSummary: `How to contact ${BUSINESS.name}: businesses can request a free quote, book a repair or report an urgent breakdown by phone on ${BUSINESS.phone}, email at ${BUSINESS.email}, WhatsApp on ${BUSINESS.whatsapp} or the online quote form. The helpdesk responds 24/7.`,
     canonical: "/contact",
   },
   areasServed: {
-    // Targets: commercial refrigeration repair, commercial hvac service,
-    // facilities maintenance, commercial property maintenance,
-    // industrial property maintenance, office maintenance,
-    // property maintenance
-    title: "Areas Served | Commercial Refrigeration & HVAC Sydney",
+    title: "Service Areas | Sydney, Wollongong & Central Coast",
     description:
-      "Commercial refrigeration repair, commercial HVAC service and facilities maintenance across Sydney, Wollongong, Central Coast and surrounds. Free quote.",
+      "Refrigeration repairs and property maintenance for businesses across Sydney, Wollongong, the Central Coast and surrounding regions.",
+    schemaSummary: `The areas ${BUSINESS.name} services: Sydney, Wollongong, the Central Coast and surrounding regions. Its technicians provide commercial refrigeration repairs and property maintenance on site across these areas.`,
     canonical: "/areas-served",
   },
   policy: {
     title: `Privacy Policy | ${BUSINESS.name}`,
-    description: `Read the ${BUSINESS.name} Privacy Policy to understand how we collect, use and protect your personal information.`,
+    description: `How ${BUSINESS.name} collects, uses and protects your personal information when you use our website or request our services.`,
+    schemaSummary: `How ${BUSINESS.name} collects, uses, stores and protects personal information submitted through its website or when requesting its services.`,
     canonical: "/policy",
   },
   terms: {
     title: `Terms & Conditions | ${BUSINESS.name}`,
-    description: `Read the ${BUSINESS.name} Terms & Conditions governing use of our website and services.`,
+    description: `The terms that apply when you use the ${BUSINESS.name} website or book our refrigeration, property maintenance and trade services.`,
+    schemaSummary: `The terms and conditions for using the ${BUSINESS.name} website and booking its refrigeration, property maintenance and trade services.`,
     canonical: "/terms",
+  },
+  sitemap: {
+    title: `Sitemap | ${BUSINESS.name}`,
+    description: `Every page on the ${BUSINESS.name} website, including refrigeration, electrical, plumbing, air conditioning and property maintenance services.`,
+    schemaSummary: `A list of every page on the ${BUSINESS.name} website, including its refrigeration, electrical, plumbing, air conditioning and property maintenance service pages.`,
+    canonical: "/sitemap",
   },
 };
 
-/**
- * Build a Next.js Metadata object for a page from its central SEO entry.
- * Titles render verbatim — no template, no brand suffix.
- */
+/* ---- buildMetadata: a page's Next.js metadata from PAGE_SEO ---- */
 export function buildMetadata(key: PageKey): Metadata {
   const seo = PAGE_SEO[key];
+  const image = seo.ogImage ?? DEFAULT_OG_IMAGE;
   return {
     title: seo.title,
     description: seo.description,
@@ -126,6 +93,13 @@ export function buildMetadata(key: PageKey): Metadata {
       siteName: BUSINESS.name,
       locale: "en_AU",
       type: "website",
+      images: [{ url: image, width: 1200, height: 630, alt: BUSINESS.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+      images: [image],
     },
   };
 }

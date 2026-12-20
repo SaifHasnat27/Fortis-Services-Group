@@ -239,7 +239,7 @@ export default function AddressPicker({
           bg-base-secondary
           border border-[var(--border)]
           rounded-none
-          text-sm leading-[var(--leading-normal)]
+          text-body-md
           placeholder:text-[var(--text-muted)]
           transition-all duration-[var(--transition-fast)]
           focus:outline-none
@@ -269,7 +269,7 @@ export default function AddressPicker({
                 onClick={() => select(address)}
                 onMouseEnter={() => setActiveIndex(i)}
                 className={`
-                  block w-full text-left px-4 py-3 text-sm truncate
+                  block w-full text-left px-4 py-3 text-body-md truncate
                   transition-colors duration-[var(--transition-fast)]
                   ${i === activeIndex
                     ? "bg-base-secondary text-[var(--text-primary)]"

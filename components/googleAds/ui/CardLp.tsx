@@ -3,7 +3,7 @@
 // LP card: same look + motion as the homepage ServiceCards / QuickContact cards.
 // Uses the existing Card3DHover (read-only import, site code untouched).
 import { motion } from "framer-motion";
-import { Card3DHover } from "@/components/ui/SimpleAnimations";
+import { Card3DHover } from "@/components/animations/SimpleAnimations";
 
 export default function CardLp({
   index = 0,

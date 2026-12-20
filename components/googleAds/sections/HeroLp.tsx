@@ -82,7 +82,7 @@ export default function HeroLp({
                 className="bg-base flex items-center gap-3 px-4 py-3 lg:whitespace-nowrap border-[length:var(--border-width)] border-[color:var(--border)]"
               >
                 <Icon aria-hidden="true" className="w-4 h-4 stroke-[1.5] text-[var(--color-accent)] shrink-0" />
-                <span className="text-[length:var(--font-size-sm)] text-[var(--text-primary)]">{label}</span>
+                <span className="text-[length:var(--lp-font-size-sm)] text-[var(--text-primary)]">{label}</span>
               </li>
             ))}
           </ul>
